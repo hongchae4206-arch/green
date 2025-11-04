@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>그린스텝 | Green Step</title>
+  <style>
+    /* ----------- 기본 스타일 ----------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    body {
+      color: #2e2e2e;
+      background-color: #f5f7f4;
+      overflow-x: hidden;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    h1, h2 {
+      margin-bottom: 1rem;
+    }
+
+    p {
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto 1.5rem;
+    }
+
+    /* ----------- 네비게이션 ----------- */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem 0;
+      z-index: 100;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    nav a {
+      color: #2e2e2e;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #3c9a5d;
+    }
+
+    /* ----------- 섹션 색감 ----------- */
+    #intro {
+      background: linear-gradient(135deg, #a8e6cf, #dcedc1);
+    }
+
+    #activity {
+      background: #ffffff;
+    }
+
+    #campaign {
+      background: linear-gradient(135deg, #f0f9ff, #cbf1f5);
+    }
+
+    #stories {
+      background: #ffffff;
+    }
+
+    #contact {
+      background: linear-gradient(135deg, #d4fc79, #96e6a1);
+    }
+
+    /* ----------- 버튼 ----------- */
+    .btn {
+      background: #3c9a5d;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #2f7b4a;
+      transform: translateY(-3px);
+    }
+
+    /* ----------- 뉴스 카드 ----------- */
+    .news-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      width: 90%;
+      max-width: 1000px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      color: #3c9a5d;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #f5f7f4;
+      color: #777;
+    }
+
+    /* ----------- 반응형 ----------- */
+    @media (max-width: 768px) {
+      nav {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 네비게이션 -->
+  <nav>
+    <a href="#intro">소개</a>
+    <a href="#activity">핵심활동</a>
+    <a href="#campaign">캠페인 참여</a>
+    <a href="#stories">뉴스/스토리</a>
+    <a href="#contact">후원/문의</a>
+  </nav>
+
+  <!-- 소개 -->
+  <section id="intro">
+    <h1>🌿 Green Step | 그린스텝</h1>
+    <p>작은 발자국이 지구를 바꾼다.<br>
+      우리 재단은 청소년과 시민이 함께 만드는 지속 가능한 환경 실천 커뮤니티입니다.</p>
+    <button class="btn" onclick="scrollToSection('activity')">시작하기</button>
+  </section>
+
+  <!-- 핵심활동 -->
+  <section id="activity">
+    <h2>♻️ 핵심활동</h2>
+    <p>그린스텝은 지역 사회의 플라스틱 쓰레기를 수거해 새로운 제품으로 되살리는 
+       <strong>업사이클링 프로젝트</strong>를 중심으로 활동합니다.</p>
+    <p>학생, 시민, 지역 기업이 함께 참여하여 자원 순환의 가치를 실천합니다.</p>
+    <button class="btn" onclick="scrollToSection('campaign')">캠페인 참여하기</button>
+  </section>
+
+  <!-- 캠페인 참여 -->
+  <section id="campaign">
+    <h2>🌊 참여 캠페인</h2>
+    <p>“하루 한 걸음, 지구를 위한 그린스텝 챌린지”에 참여하세요!  
+       플라스틱 줄이기, 텀블러 사용, 리사이클 포스트 공유 등 작은 실천이 큰 변화를 만듭니다.</p>
+    <button class="btn" onclick="alert('캠페인 참여 신청이 완료되었습니다!')">참여 신청</button>
+  </section>
+
+  <!-- 뉴스 / 스토리 -->
+  <section id="stories">
+    <h2>📰 뉴스 & 스토리</h2>
+    <div class="news-container">
+      <div class="card">
+        <h3>학교와 함께한 플라스틱 제로데이</h3>
+        <p>우리 재단은 3개 고등학교와 함께 교내 플라스틱 줄이기 캠페인을 진행했습니다.</p>
+      </div>
+      <div class="card">
+        <h3>업사이클 공방 오픈!</h3>
+        <p>수거된 병뚜껑으로 만든 열쇠고리와 팔찌가 전시되었습니다.</p>
+      </div>
+      <div class="card">
+        <h3>청소년 환경 서포터즈 모집</h3>
+        <p>그린스텝과 함께 활동할 10대 환경 리더들을 찾고 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 후원 / 문의 -->
+  <section id="contact">
+    <h2>💚 후원 & 문의</h2>
+    <p>당신의 한 걸음이 지구를 바꾸는 시작입니다.<br>
+      재단 활동 후원 또는 협력 문의는 아래 이메일로 부탁드립니다.</p>
+    <p><strong>📧 greenstep@earthmail.org</strong></p>
+    <button class="btn" onclick="alert('후원 문의 메일을 전송했습니다!')">후원 문의하기</button>
+  </section>
+
+  <footer>
+    © 2025 Green Step Foundation. All rights reserved.
+  </footer>
+
+  <script>
+    // 부드러운 스크롤 함수
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
